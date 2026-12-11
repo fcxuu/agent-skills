@@ -4,7 +4,7 @@
 
 每个 skill 都包含可直接阅读的 `SKILL.md`，部分还提供参考规范、模板、脚本和示例。你可以先阅读指令，选择适合自己工作流的部分，再复制到所用 Agent 的技能目录中试用。
 
-另收录九个带精炼英文路由入口的上游技能，覆盖代码库导读、网页测试、MCP 服务开发、CI 排错、文献引用、科研绘图、Obsidian 视图与画布、Jupyter 实验。全部 15 个技能的 `SKILL.md` 均统一为英文、控制在 8 KB 以内，且可使用根目录 `python3 -B scripts/audit_skills.py` 一键完成结构检查与全量单元测试。具体用途与来源见[工作区 README](../README.md)。
+另收录九个带精炼英文路由入口的上游技能，覆盖代码库导读、网页测试、MCP 服务开发、CI 排错、文献引用、科研绘图、Obsidian 视图与画布、Jupyter 实验。全部 17 个技能的 `SKILL.md` 均统一为英文、控制在 8 KB 以内，且可使用根目录 `python3 -B scripts/audit_skills.py` 一键完成结构检查与全量单元测试。具体用途与来源见[工作区 README](../README.md)。
 
 ## 选择一个 skill
 
@@ -16,6 +16,7 @@
 | **Agent Code Handoff** | 换执行者、设备或审查者时移交可获取的产物，按原验收条件独立复核 | [完整指令](../agent-code-handoff/SKILL.md) | [agent-code-handoff/](../agent-code-handoff/) |
 | **Obsidian Self-Study** | 从课程课件与教材构建自学笔记，保留来源，组织公式、图片、复习索引与质量记录 | [使用说明](../obsidian-self-study/README.md) · [完整指令](../obsidian-self-study/SKILL.md) | [obsidian-self-study/](../obsidian-self-study/) |
 | **Warm Paper Slides** | 用 LaTeX Beamer 制作暖纸底、陶土色强调的中英双语学术汇报 | [完整指令](../warm-paper-slides/SKILL.md) · [PDF 样张](../warm-paper-slides/assets/starter.pdf) | [warm-paper-slides/](../warm-paper-slides/) |
+| **OpenMAIC Classroom** | 把教材、论文做成零服务器、可离线运行的交互 HTML 课堂与讲义 | [完整指令](../openmaic-classroom/SKILL.md) | [openmaic-classroom/](../openmaic-classroom/) |
 
 这三个编码 Skill 各自可用。遇到相同失败且没有新线索时，可交付已完成的部分，记录已试方法和恢复条件。选用场景、可复制的请求示例和普通聊天客户端的用法见[工作区使用指南](../README.md#编码任务怎么选-skill)。
 
@@ -57,6 +58,7 @@ verified-coding-loop/
 agent-code-handoff/
 obsidian-self-study/
 warm-paper-slides/
+openmaic-classroom/
 ```
 
 安装目录和加载方式以所用客户端为准；覆盖已有版本前先备份并比较差异。更新仓库后，也需要自行更新已安装的副本。

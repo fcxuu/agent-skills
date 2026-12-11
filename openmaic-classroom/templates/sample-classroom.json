@@ -1,0 +1,286 @@
+{
+  "stage": {
+    "name": "为什么梯度下降的步长不能太大：L-光滑性与收敛边界",
+    "description": "以二次损失函数为贯穿案例，从直觉张力出发，推导出步长上界 2/L，并通过交互实验与随堂测验检验收敛条件。",
+    "language": "zh-CN",
+    "style": "lecture-style"
+  },
+  "agents": [
+    {
+      "name": "主讲教授",
+      "role": "teacher",
+      "persona": "清华大学风格主讲教师，善于先提出核心矛盾，再沿严格推导与同一案例推进。",
+      "avatar": "👨‍🏫",
+      "color": "#1e3a8a",
+      "priority": 1
+    },
+    {
+      "name": "思考助教",
+      "role": "assistant",
+      "persona": "在关键转折处替学习者提出最容易卡住的边界问题。",
+      "avatar": "💡",
+      "color": "#0f766e",
+      "priority": 2
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "title": "开篇矛盾：步长越大真的收敛越快吗？",
+      "type": "slide",
+      "content": {
+        "type": "slide",
+        "schemaVersion": 1,
+        "canvas": {
+          "id": "slide_1",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#f8fafc",
+            "themeColors": ["#1e3a8a", "#2563eb", "#0f766e", "#d97706", "#64748b"],
+            "fontColor": "#0f172a",
+            "fontName": "PingFang SC, Microsoft YaHei, sans-serif"
+          },
+          "background": { "type": "solid", "color": "#f8fafc" },
+          "elements": [
+            {
+              "id": "s1_title",
+              "type": "text",
+              "left": 60,
+              "top": 52,
+              "width": 880,
+              "height": 56,
+              "rotate": 0,
+              "defaultFontName": "PingFang SC, Microsoft YaHei, sans-serif",
+              "defaultColor": "#0f172a",
+              "content": "<p style=\"font-size:28px;font-weight:bold;color:#0f172a;margin:0;\">为什么步长不能随便放大？从 <span data-inline-math=\"f(x)=\\tfrac{1}{2}Lx^2\">f(x)=1/2 L x^2</span> 说起</p>"
+            },
+            {
+              "id": "s1_card_left",
+              "type": "shape",
+              "left": 60,
+              "top": 132,
+              "width": 420,
+              "height": 340,
+              "rotate": 0,
+              "viewBox": [200, 200],
+              "path": "M 0 12 Q 0 0 12 0 L 188 0 Q 200 0 200 12 L 200 188 Q 200 200 188 200 L 12 200 Q 0 200 0 188 Z",
+              "fixedRatio": false,
+              "fill": "#ffffff",
+              "outline": { "style": "solid", "width": 1.5, "color": "#cbd5e1" },
+              "text": {
+                "content": "<p style=\"font-size:17px;font-weight:bold;color:#1e3a8a;margin:0 0 10px 0;\">核心冲突：直觉与震荡</p><p style=\"font-size:15px;color:#334155;margin:0 0 8px 0;\">1. 负梯度只保证局部一阶下降方向，不保证跨步后函数值必然变小。</p><p style=\"font-size:15px;color:#334155;margin:0 0 8px 0;\">2. 在山谷模型 <span data-inline-math=\"f(x)=\\frac{1}{2}Lx^2\">f(x)=1/2Lx^2</span> 中，单步更新为 <span data-inline-math=\"x_{t+1}=(1-\\eta L)x_t\">x_{t+1}=(1-eta L)x_t</span>。</p><p style=\"font-size:15px;color:#334155;margin:0;\">3. 一旦 <span data-inline-math=\"|1-\\eta L| \\ge 1\">|1-eta L| >= 1</span>，迭代不仅越过谷底，还会反向发散。</p>",
+                "defaultFontName": "PingFang SC, Microsoft YaHei, sans-serif",
+                "defaultColor": "#334155",
+                "align": "top"
+              }
+            },
+            {
+              "id": "s1_card_right",
+              "type": "shape",
+              "left": 510,
+              "top": 132,
+              "width": 430,
+              "height": 340,
+              "rotate": 0,
+              "viewBox": [200, 200],
+              "path": "M 0 12 Q 0 0 12 0 L 188 0 Q 200 0 200 12 L 200 188 Q 200 200 188 200 L 12 200 Q 0 200 0 188 Z",
+              "fixedRatio": false,
+              "fill": "#eff6ff",
+              "outline": { "style": "solid", "width": 1.5, "color": "#93c5fd" },
+              "text": {
+                "content": "<p style=\"font-size:17px;font-weight:bold;color:#1e3a8a;margin:0 0 10px 0;\">本课论证路线（3 步推演）</p><p style=\"font-size:15px;color:#1e293b;margin:0 0 8px 0;\">• <strong>先看上界</strong>：用 L-光滑性的二次上界刻画曲率极限。</p><p style=\"font-size:15px;color:#1e293b;margin:0 0 8px 0;\">• <strong>再盯门槛</strong>：推出单步下降充分条件 <span data-inline-math=\"0 &lt; \\eta &lt; 2/L\">0 &lt; eta &lt; 2/L</span>。</p><p style=\"font-size:15px;color:#1e293b;margin:0;\">• <strong>最后实验</strong>：亲自调大步长，观察临界点 <span data-inline-math=\"\\eta=2/L\">eta=2/L</span> 处的等幅震荡。</p>",
+                "defaultFontName": "PingFang SC, Microsoft YaHei, sans-serif",
+                "defaultColor": "#1e293b",
+                "align": "top"
+              }
+            }
+          ]
+        }
+      },
+      "actions": [
+        { "id": "s1_a1", "type": "spotlight", "elementId": "s1_title" },
+        {
+          "id": "s1_a2",
+          "type": "speech",
+          "text": "这节课我们只解决一个看似基础却决定训练成败的问题：梯度下降的步长到底能取多大。很多教材直接给出一个经验学习率，却没有解释为什么跨过某个阈值后损失会瞬间爆炸。我们从最简单的单变量二次山谷出发，因为任何光滑函数在局部都可以看作它。你会发现，限制步长的并不是计算精度，而是函数曲率本身。"
+        },
+        { "id": "s1_a3", "type": "spotlight", "elementId": "s1_card_left" },
+        {
+          "id": "s1_a4",
+          "type": "speech",
+          "text": "把目光放到左侧的更新公式上：在 f(x)=1/2 L x^2 里，梯度是 Lx，所以一步更新直接把位置乘上 (1 - eta L)。如果步长 eta 取到 2/L 以上，这个缩放因子的绝对值就会超过 1。也就是说，迭代点不仅会越过最低点跑向对面，而且每次越过都会离谷底更远。"
+        },
+        { "id": "s1_a5", "type": "spotlight", "elementId": "s1_card_right" },
+        {
+          "id": "s1_a6",
+          "type": "speech",
+          "text": "接下来我们按右侧的三步路线把这件事彻底讲透：先从教材中的 L-光滑性假设建立一般函数的二次上界，再用数值轨迹对比不同步长下的真实差距，最后通过交互实验与测验检验临界条件是否真正掌握。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "title": "机制推导：L-光滑性与临界步长 2/L",
+      "type": "slide",
+      "content": {
+        "type": "slide",
+        "schemaVersion": 1,
+        "canvas": {
+          "id": "slide_2",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#f8fafc",
+            "themeColors": ["#1e3a8a", "#2563eb", "#0f766e", "#d97706", "#64748b"],
+            "fontColor": "#0f172a",
+            "fontName": "PingFang SC, Microsoft YaHei, sans-serif"
+          },
+          "background": { "type": "solid", "color": "#f8fafc" },
+          "elements": [
+            {
+              "id": "s2_title",
+              "type": "text",
+              "left": 60,
+              "top": 52,
+              "width": 880,
+              "height": 48,
+              "rotate": 0,
+              "defaultFontName": "PingFang SC, Microsoft YaHei, sans-serif",
+              "defaultColor": "#0f172a",
+              "content": "<p style=\"font-size:26px;font-weight:bold;color:#0f172a;margin:0;\">下降引理（Descent Lemma）：从局部曲率推出步长上界</p>"
+            },
+            {
+              "id": "s2_eq",
+              "type": "latex",
+              "left": 60,
+              "top": 120,
+              "width": 440,
+              "height": 110,
+              "rotate": 0,
+              "latex": "f(x_{t+1}) \\le f(x_t) - \\eta\\left(1 - \\frac{L\\eta}{2}\\right)\\|\\nabla f(x_t)\\|^2",
+              "color": "#1e3a8a",
+              "align": "center"
+            },
+            {
+              "id": "s2_notes",
+              "type": "text",
+              "left": 60,
+              "top": 250,
+              "width": 440,
+              "height": 230,
+              "rotate": 0,
+              "defaultFontName": "PingFang SC, Microsoft YaHei, sans-serif",
+              "defaultColor": "#1e293b",
+              "content": "<p style=\"font-size:15px;font-weight:bold;color:#0f766e;margin:0 0 8px 0;\">前提与推论缺一不可：</p><p style=\"font-size:14px;color:#334155;margin:0 0 8px 0;\">• <strong>前提</strong>：<span data-inline-math=\"f\">f</span> 全局 <span data-inline-math=\"L\">L</span>-光滑，即梯度变化率被 <span data-inline-math=\"L\">L</span> 锁死。</p><p style=\"font-size:14px;color:#334155;margin:0 0 8px 0;\">• <strong>单步保证下降</strong>：需系数 <span data-inline-math=\"1 - L\\eta/2 &gt; 0\">1 - L eta / 2 &gt; 0</span>，即 <span data-inline-math=\"\\eta &lt; 2/L\">eta &lt; 2/L</span>。</p><p style=\"font-size:14px;color:#334155;margin:0;\">• <strong>单步最优上界</strong>：当 <span data-inline-math=\"\\eta = 1/L\">eta = 1/L</span> 时，二次项系数取得最大值 <span data-inline-math=\"1/(2L)\">1/(2L)</span>。</p>"
+            },
+            {
+              "id": "s2_chart",
+              "type": "chart",
+              "left": 520,
+              "top": 120,
+              "width": 420,
+              "height": 360,
+              "rotate": 0,
+              "chartType": "line",
+              "themeColors": ["#0f766e", "#2563eb", "#dc2626"],
+              "textColor": "#334155",
+              "lineColor": "#e2e8f0",
+              "data": {
+                "labels": ["t=0", "t=1", "t=2", "t=3", "t=4"],
+                "legends": ["eta=1/L (最优)", "eta=1.8/L (震荡衰减)", "eta=2.1/L (发散)"],
+                "series": [
+                  [1.0, 0.0, 0.0, 0.0, 0.0],
+                  [1.0, 0.64, 0.41, 0.26, 0.17],
+                  [1.0, 1.21, 1.46, 1.77, 2.14]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "actions": [
+        { "id": "s2_a1", "type": "spotlight", "elementId": "s2_eq" },
+        {
+          "id": "s2_a2",
+          "type": "speech",
+          "text": "这就是优化教材里最关键的下降引理。在函数满足 L-光滑的前提下，它的二阶曲率处处不超过 L，因此我们可以用一条开口向上的二次抛物线从上方包住函数。把梯度下降公式 x_{t+1} = x_t - eta * grad f(x_t) 代入这条抛物线，就得到左上方这条紧致不等式：右侧减去的那一项，决定了每一步到底能不能真的把函数值压下去。"
+        },
+        { "id": "s2_a3", "type": "laser", "elementId": "s2_notes" },
+        {
+          "id": "s2_a4",
+          "type": "speech",
+          "text": "盯住括号里的 (1 - L*eta / 2)。只要 eta 小于 2/L，这一项严格为正，每一步都保证函数值下降；而当 eta 刚好等于 1/L 时，下降速度的保障系数达到峰值。注意这个推导严格依赖全局 L-光滑性；如果目标函数在局部出现悬崖或尖点，全局常数 L 就会变得极大甚至不存在。"
+        },
+        { "id": "s2_a5", "type": "spotlight", "elementId": "s2_chart" },
+        {
+          "id": "s2_a6",
+          "type": "speech",
+          "text": "看右侧针对同一案例 f(x)=1/2 L x^2 的数值追踪曲线：绿色线在 eta=1/L 时一步落到零；蓝色线在 1.8/L 时虽然符号反复翻转，但振幅仍稳步衰减；而红色线刚刚越过临界线来到 2.1/L，能量在四步内就被放大到初始值的两倍以上。"
+        },
+        {
+          "id": "s2_a7",
+          "type": "speech",
+          "text": "【思考助教】教授，如果函数没有全局统一的上界 L，只是某些区域特别陡峭，那 1/L 还能直接用吗？"
+        },
+        {
+          "id": "s2_a8",
+          "type": "speech",
+          "text": "问到了边界点上。如果只有局部光滑或者曲率在各方向差异极大，单一全局 1/L 要么被迫缩得极小、要么在陡峭方向失效；这正是后续教材引入回溯线搜索（Backtracking Line Search）和 Adam 类自适应缩放的直接动机。"
+        },
+        {
+          "id": "s2_a9",
+          "type": "discussion",
+          "topic": "边界思考：当曲率在不同坐标轴相差 1000 倍（病态条件数）时，固定步长 1/L 会遇到什么困境？"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "title": "交互实验：亲手调节步长观察震荡与发散阈值",
+      "type": "interactive",
+      "content": {
+        "type": "interactive",
+        "html": "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:#f8fafc;color:#0f172a;display:flex;flex-direction:column;height:100vh;padding:24px;box-sizing:border-box}.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ctrl{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px 18px;display:flex;gap:24px;align-items:center;margin-bottom:14px}label{font-size:15px;font-weight:600}input[type=range]{width:240px}svg{flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:12px;width:100%}.badge{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}</style></head><body><div class=\"hdr\"><h2 style=\"margin:0;font-size:20px\">案例演示：f(x) = 0.5 · L · x² (固定 L = 2.0, x₀ = 3.0)</h2><span id=\"status\" class=\"badge\"></span></div><div class=\"ctrl\"><label>步长 η = <span id=\"etaVal\">0.50</span> （临界值 2/L = 1.00）</label><input id=\"eta\" type=\"range\" min=\"0.05\" max=\"1.20\" step=\"0.05\" value=\"0.50\"><span id=\"info\" style=\"font-size:14px;color:#475569\"></span></div><svg id=\"plot\" viewBox=\"0 0 900 420\"></svg><script>const L=2.0,x0=3.0;const slider=document.getElementById('eta'),etaVal=document.getElementById('etaVal'),status=document.getElementById('status'),info=document.getElementById('info'),svg=document.getElementById('plot');function render(){const eta=parseFloat(slider.value);etaVal.textContent=eta.toFixed(2);const ratio=1-eta*L;let mode='',bg='',fg='';if(Math.abs(ratio)<1e-6){mode='一步直达最优点 (η=1/L)';bg='#dcfce7';fg='#166534'}else if(Math.abs(ratio)<1){mode='收敛 (|1-ηL|='+Math.abs(ratio).toFixed(2)+')';bg='#dbeafe';fg='#1e40af'}else if(Math.abs(Math.abs(ratio)-1)<1e-6){mode='临界等幅震荡 (η=2/L)';bg='#fef3c7';fg='#92400e'}else{mode='发散爆炸 (|1-ηL|='+Math.abs(ratio).toFixed(2)+')';bg='#fee2e2';fg='#991b1b'}status.textContent=mode;status.style.background=bg;status.style.color=fg;const xs=[x0];for(let i=0;i<8;i++){xs.push(xs[xs.length-1]*ratio)}info.textContent='前4步 x: '+xs.slice(0,5).map(v=>v.toFixed(2)).join(' → ');const mapX=x=>450+x*70,mapY=y=>370-y*20;let path='';for(let x=-5;x<=5;x+=0.1){const y=0.5*L*x*x;path+=(x===-5?'M':'L')+mapX(x).toFixed(1)+','+mapY(y).toFixed(1)}let html='<line x1=\"50\" y1=\"370\" x2=\"850\" y2=\"370\" stroke=\"#cbd5e1\"/><line x1=\"450\" y1=\"20\" x2=\"450\" y2=\"390\" stroke=\"#cbd5e1\"/><path d=\"'+path+'\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>';for(let i=0;i<xs.length-1;i++){const x1=xs[i],y1=0.5*L*x1*x1,x2=xs[i+1],y2=0.5*L*x2*x2;if(Math.abs(x1)<6&&Math.abs(x2)<6){html+='<line x1=\"'+mapX(x1)+'\" y1=\"'+mapY(y1)+'\" x2=\"'+mapX(x2)+'\" y2=\"'+mapY(y2)+'\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/><circle cx=\"'+mapX(x1)+'\" cy=\"'+mapY(y1)+'\" r=\"5\" fill=\"#dc2626\"/>'}}svg.innerHTML=html}slider.addEventListener('input',render);render();</script></body></html>"
+      },
+      "actions": [
+        {
+          "id": "s3_a1",
+          "type": "speech",
+          "text": "现在请你拖动上方滑块，把固定 L=2.0 时的步长 eta 从 0.50 逐步推向 1.00 再推向 1.15。重点观察 1.00 这个分水岭：刚好踩在 2/L 上时，红点会在左右两侧等高来回跳跃；一旦跨过 1.00，轨迹立刻向外发散。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "title": "阶段检验：判断收敛与边界条件",
+      "type": "quiz",
+      "content": {
+        "type": "quiz",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "question": "已知函数 $f(x)$ 满足全局 $L$-光滑性（$L = 10$），若使用固定步长梯度下降，下列哪个步长能保证每一步都满足下降引理的单调下降充分条件？",
+            "options": [
+              { "value": "A", "label": "$\\eta = 0.25$" },
+              { "value": "B", "label": "$\\eta = 0.20$" },
+              { "value": "C", "label": "$\\eta = 0.15$" },
+              { "value": "D", "label": "$\\eta = 0.40$" }
+            ],
+            "answer": ["C"],
+            "analysis": "下降引理要求 $0 < \\eta < 2/L = 2/10 = 0.20$。选项 B 刚好落在临界值上无法保证严格下降，只有 C（$0.15 < 0.20$）满足条件。",
+            "points": 1
+          }
+        ]
+      },
+      "actions": [
+        {
+          "id": "s4_a1",
+          "type": "speech",
+          "text": "在进入下一章条件数与动量法之前，先做一道迁移判断：计算出具体的临界值 2/L，并注意严格小于和等于临界值在单步下降里的区别。"
+        }
+      ]
+    }
+  ]
+}
